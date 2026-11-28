@@ -252,17 +252,81 @@ must return zero.
 
 ---
 
+## WISDOM-012 — RATIFICATION EFFECTS MUST COMPLETE
+
+**Principle:** A ratification record that lists downstream effects creates a completion debt.
+The debt is not cleared by the ratification itself — it is cleared only when each listed
+downstream effect is verified as applied. An unverified downstream effect is an unexecuted
+order. The platform treats the ratification as COMPLETE when it is actually PARTIAL.
+
+**Mechanical enforcement:**
+- Every ratification record must list downstream effects explicitly
+- Each effect must be confirmed applied before the governed artifact claims wiring_state: CURRENT
+- Weekly session-start scan checks for ratification records with unapplied downstream effects
+- Any artifact with open downstream effects from its ratification record is flagged INCOMPLETE
+  at session-start scan until each effect is confirmed
+
+**Falsification test:** Read RATIFICATION-SYSTEM-A-SCHEMAS-LOCK.yaml. It lists "Update
+wiring_state in [4 schema files] to CURRENT" as a downstream effect. Check whether those
+files have wiring_state: CURRENT. If not, the ratification's effects are incomplete —
+the schemas claim LOCKED but governance wiring is unfinished.
+
+**Governor note (2026-11-28 — extracted from WEEK-2026-48 session):**
+> System A schemas were ratified and locked in July 2026. The ratification record listed
+> wiring_state: CURRENT as a required downstream effect. Four months passed. The effect
+> was never applied. The ratification appeared complete because no mechanism tracked
+> whether downstream effects were executed.
+
+---
+
+## WISDOM-013 — EXECUTION WITHOUT EVIDENCE IS INVISIBLE
+
+**Principle:** A system that runs without recording its execution is indistinguishable
+from a system that never ran. The state of "has run" is not established by the system
+firing — it is established by the system writing evidence of its run. The weekly
+evolution engine may have fired every Saturday; from the platform's perspective it did
+not, because `last_weekly_session: null` and no WEEKLY-EVOLUTION-REPORT-*.md files existed.
+
+**The rule:** Every automated session must write its evidence record before any other
+work is committed. The evidence record is not an optional output — it is proof of execution.
+A session that runs but writes no evidence did not run, from the platform's governance view.
+
+**Mechanical enforcement:**
+- CDS-WEEKLY-EVOLUTION-ENGINE.md falsification test #4: WEEKLY-EVOLUTION-REPORT-[YYYY]-[WW].md
+  must exist after every weekly session
+- CDS-WEEKLY-EVOLUTION-ENGINE.md falsification test #2: updated_at in WEEKLY-FINDINGS-QUEUE.yaml
+  must match the session's date
+- Both are checked at session-start scan — a stale timestamp or missing report = WARN
+
+**Falsification test:** Check `last_weekly_session` in WEEKLY-FINDINGS-QUEUE.yaml and
+check whether WEEKLY-EVOLUTION-REPORT-*.md exists. If `last_weekly_session: null` and the
+engine was supposedly running for weeks, the engine's evidence was not being written.
+The evolution engine's own falsification tests detect this automatically at session-start.
+
+**Governor note (2026-11-28 — extracted from WEEK-2026-48 session):**
+> The weekly engine was designed with 5 falsification tests. Test #2 (updated_at matches
+> session date) and test #4 (report file exists) would both have flagged this drift the
+> first week it happened. The tests were written but no session was checking them.
+
+---
+
 ## WISDOM HEALTH
 
 ```
-Total wisdom principles:  11
+Total wisdom principles:  13
 Principles with mechanical enforcement (fully active):    9
-Principles with mechanical enforcement (partially active): 2
+Principles with mechanical enforcement (partially active): 4
   WISDOM-010: branch protection = Phase B (not yet built)
   WISDOM-011: deep-root protocol always-loaded; hook automation = Phase B
-Principles with falsification tests:    11 / 11
-WISDOM HEALTH: 82% active enforcement (11/11 declared, 9/11 fully active)
+  WISDOM-012: downstream effects tracked via scan; automated verification = Phase B
+  WISDOM-013: session-start scan checks timestamps + report file; full hook = Phase B
+Principles with falsification tests:    13 / 13
+WISDOM HEALTH: 69% active enforcement (13/13 declared, 9/13 fully active)
 ```
+
+---
+
+WISDOM-012 added 2026-11-28 | WISDOM-013 added 2026-11-28 | WEEK-2026-48 session
 
 ---
 

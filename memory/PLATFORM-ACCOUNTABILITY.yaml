@@ -7,9 +7,18 @@ authority: CDS (self-reporting platform state)
 ---
 
 platform_accountability:
-  last_updated: 2026-07-08T19:00:00Z
-  session: 2026-07-08
-  phase: Phase D — Build Order (STEPS 1-5)
+  last_updated: 2026-11-28T00:00:00Z
+  session: 2026-11-28 (weekly evolution session WEEK-2026-48)
+  phase: Phase A — Governance Foundation (complete) | Phase B — Build (pending)
+  state_summary_as_of_2026_11_28: |
+    Since 2026-07-08: PAT-004 and PAT-005 written (2026-07-26). System A schemas
+    locked by Governor (GOV-20260727-002, 2026-07-27). WISDOM-010 and WISDOM-011
+    added. Weekly evolution engine activated. CORESPINE-REGISTRY restructured
+    (CS-PE-001 moved to corespines array). All 4 System A schemas now have
+    wiring_state: CURRENT. CORESPINE-DASHBOARD synced. 5 corespines total:
+    3 RATIFIED (CS-THRESHOLD-001, CS-GOAL-001, CS-PE-001), 1 PARTIALLY_RATIFIED
+    (CS-AI-BEHAVIOR-001), 1 PENDING (CS-CREATION-001). Evolution engine: first
+    formal weekly session runs today (WEEK-2026-48).
 
   intents:
     - id: INTENT-LOOP-CLOSURE

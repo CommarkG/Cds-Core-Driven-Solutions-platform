@@ -12,8 +12,8 @@ corespine_inventory_summary:
   ratified: 3
   partially_ratified: 1
   pending_ratification: 1
-  proposed_constraints_pending: 3
-  measurement_timestamp: 2026-07-26T00:00:00Z
+  proposed_constraints_pending: 4
+  measurement_timestamp: 2026-11-28T00:00:00Z
 
 corespine_status_breakdown:
 
@@ -53,15 +53,17 @@ corespine_status_breakdown:
     ratification_state: PENDING
     domain: "any act of creation"
     enforcement_score: "0% (design phase)"
-    spine_constraints_count: 1
-    active_constraints: 1
+    spine_constraints_count: 4
+    active_constraints: 3
     proposed_constraints: 1
     allowed_operations: [Read, Write, Edit, Bash, Glob, Grep]
     blocked_operations: [create_element_without_corespine_declaration, fork_corespine]
     hook_implementation: "pre-tool-corespine-hook.sh (design pattern active)"
     enforcement_code: "scripts/pre-tool-corespine-hook.sh (to be built Phase B)"
     blocking_item: "Awaiting ratification before Phase B (build order)"
-    proposal_pending: "CS-CREATION-001-PROPOSED-1: Arm contradiction resolution (block at creation, escalate to Governor)"
+    proposals_pending:
+      - "CS-CREATION-001-PROPOSED-1: Arm contradiction resolution (block at creation, escalate to Governor)"
+      - "CS-CREATION-001-C5: Registry block-assignment validation (RATIFIED corespines must be in corespines array)"
 
   CS-THRESHOLD-001:
     name: "Threshold Enforcement Corespine"
@@ -138,11 +140,19 @@ proposed_constraints_pending_yariv:
     description: "Automatic PROVISIONAL demotion if false_positive_rate > 0.2. DEPRECATED requires Governor ratification."
     ratification_decision_needed: YES
 
+  - spine_constraint_id: CS-CREATION-001-C5
+    name: "Registry block-assignment validation"
+    severity: HIGH
+    description: "Ratified corespines must be in corespines array; proposed constraints in proposed_ratifications. Misplacement causes structural drift and stale counts."
+    ratification_decision_needed: YES
+    proposed_date: "2026-11-28"
+    proposed_by: "WEEK-2026-48 weekly session (FND-20261128-002)"
+
 health_status:
   full_enforcement: GREEN (CS-THRESHOLD-001)
   partial_enforcement: YELLOW (CS-AI-BEHAVIOR-001 — 60% gap documented)
   pending_ratification: YELLOW (3 corespines awaiting governor decision)
-  proposed_constraints: ORANGE (3 pending — blocks Phase A activation)
+  proposed_constraints: ORANGE (4 pending — 3 original + CS-CREATION-001-C5 added WEEK-2026-48)
 
 blocking_items:
   - name: "Yariv ratification of CS-GOAL-001"
@@ -172,3 +182,4 @@ metadata:
   blocking_items_source: "CORESPINE-REGISTRY.yaml metadata section + honest_status fields"
   update_trigger: "Automatically re-generated whenever CORESPINE-REGISTRY.yaml ratification state or proposals change"
   next_update: "After Yariv ratification decisions on CS-GOAL-001, CS-CREATION-001, CS-AI-BEHAVIOR-001-PROPOSED-1"
+  last_sync: "2026-11-28 weekly session — CS-CREATION-001 spine_constraints_count corrected (1→4), CS-PE-001 repositioned in registry (FND-20261128-004)"

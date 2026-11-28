@@ -106,6 +106,15 @@ corespines:
         ratification_reference: "Governor 2026-07-26 — CISEM improvement item 2 approved"
         source: "Session 2026-07-26: CISEM external review recommendation — wiring-state enforcement at Write-time"
 
+      - constraint_id: "CS-CREATION-001-C5"
+        name: "Registry entries must pass block-assignment validation"
+        description: "An entry added to CORESPINE-REGISTRY.yaml must be placed in the correct block: ratified corespines in the corespines array, proposed constraints in the proposed_ratifications block. Misplacement causes structural drift — a ratified corespine appearing in proposed_ratifications is counted as a proposal, inflating proposal counts and hiding ratified status."
+        hard_coded_check: "pre-creation-corespine-hook.sh validates: if entry has ratification_state=RATIFIED, it must be in corespines array. If entry has spine_constraint_id (not id), it must be in proposed_ratifications. Block mismatch blocks the Write."
+        falsification_test: "Attempt to Write a RATIFIED corespine entry under proposed_ratifications. The hook fires, Write is blocked, error: 'RATIFIED corespine must be placed in corespines array, not proposed_ratifications.'"
+        status: "PROPOSED_PENDING_RATIFICATION"
+        source: "WEEK-2026-48 weekly session — FND-20261128-002: CS-PE-001 found mispositioned for 4+ months"
+        proposed_date: "2026-11-28"
+
   - id: "CS-THRESHOLD-001"
     name: "Threshold Enforcement Corespine"
     domain: "all inputs and outputs"
@@ -182,29 +191,6 @@ corespines:
         status: "PROPOSED_PENDING_RATIFICATION"
         source: "Session 2026-07-08: Brain guidance on Q4"
 
-metadata:
-  ratification_required_before_phase_a: 3
-  proposed_pending_count: 3
-  active_enforced_count: 4
-  designed_not_enforced_count: 1
-  next_review: "Upon Yariv ratification of Phase A"
-
-proposed_ratifications:
-  - spine_constraint_id: "CS-GOAL-001-PROPOSED-1"
-    description: "Code enforcement equivalence: rules must read from registry"
-    proposed_by: "CDS session 2026-07-08"
-    severity: "HIGH"
-
-  - spine_constraint_id: "CS-CREATION-001-PROPOSED-1"
-    description: "Arm contradiction resolution: block at creation, escalate to Governor"
-    proposed_by: "CDS session 2026-07-08"
-    severity: "CRITICAL"
-
-  - spine_constraint_id: "CS-AI-BEHAVIOR-001-PROPOSED-1"
-    description: "Agent demotion policy: automatic on false_positive_rate > 0.2"
-    proposed_by: "CDS session 2026-07-08"
-    severity: "MEDIUM"
-
   - id: "CS-PE-001"
     name: "Priority Engine Governance Corespine"
     domain: "priority scoring, queue management, work ordering"
@@ -266,5 +252,29 @@ proposed_ratifications:
         name: "LEL confidence integration"
         description: "When LEL pattern confidence > 0.8, risk field may be adjusted automatically with logging."
         status: "PROPOSED — awaiting LEL integration in Phase B"
+    repositioned_note: "Moved from proposed_ratifications to corespines array 2026-11-28 (FND-20261128-002). CS-PE-001 is RATIFIED, not a proposed constraint."
+
+metadata:
+  ratification_required_before_phase_a: 3
+  proposed_pending_count: 3
+  active_enforced_count: 4
+  designed_not_enforced_count: 1
+  next_review: "Upon Yariv ratification of Phase A"
+
+proposed_ratifications:
+  - spine_constraint_id: "CS-GOAL-001-PROPOSED-1"
+    description: "Code enforcement equivalence: rules must read from registry"
+    proposed_by: "CDS session 2026-07-08"
+    severity: "HIGH"
+
+  - spine_constraint_id: "CS-CREATION-001-PROPOSED-1"
+    description: "Arm contradiction resolution: block at creation, escalate to Governor"
+    proposed_by: "CDS session 2026-07-08"
+    severity: "CRITICAL"
+
+  - spine_constraint_id: "CS-AI-BEHAVIOR-001-PROPOSED-1"
+    description: "Agent demotion policy: automatic on false_positive_rate > 0.2"
+    proposed_by: "CDS session 2026-07-08"
+    severity: "MEDIUM"
 
 write_gate: "CORESPINE-WRITE-GATE: before adding, verify (1) corespine_id unique, (2) no spine constraint duplicates, (3) enforcement_code exists or marked PENDING"

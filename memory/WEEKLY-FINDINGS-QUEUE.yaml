@@ -2,20 +2,20 @@
 document_id: WEEKLY-FINDINGS-QUEUE
 version: 1.1
 created: 2026-07-25
-updated_at: 2026-07-26
+updated_at: 2026-11-28
 authority: CDS (Governor oversight)
 purpose: "Permanent accumulator for all platform findings. Feeds weekly evolution sessions."
 engine_reference: CDS-WEEKLY-EVOLUTION-ENGINE.md
 queue_health:
-  total_findings: 9
-  pending: 0
+  total_findings: 17
+  pending: 2
   batched: 0
-  resolved: 9
+  resolved: 15
   deferred: 0
   queue_status: HEALTHY
-  last_session_scan: "2026-07-27"
-  last_weekly_session: null
-  next_weekly_session: "2026-08-01 (Saturday)"
+  last_session_scan: "2026-11-28"
+  last_weekly_session: "2026-11-28 (WEEK-2026-48 — first formal session)"
+  next_weekly_session: "2026-12-05 (Saturday)"
 ---
 
 # Weekly Findings Queue
@@ -180,21 +180,165 @@ findings:
       Graphify Mode B added to CDS-GRAPHIFY-MANDATORY-PROTOCOL.md (GOV authorization 2026-07-27).
     note: "CISEM improvement item 3. Code layer complete. Governance layer auto-runs 2026-08-01 (weekly agent)."
 
-## BATCH PLAN (updated 2026-07-26)
+## SESSION 2026-11-28 FINDINGS (WEEK-2026-48 session-start scan)
+
+  - finding_id: FND-20261128-001
+    category: STALE
+    description: "last_weekly_session: null in WEEKLY-FINDINGS-QUEUE.yaml — the weekly evolution engine has never formally completed a session. Engine falsification test #3 (at least 1 finding moves PENDING→RESOLVED per weekly session) and test #4 (weekly report exists) both fail."
+    affected_artifacts:
+      - "memory/WEEKLY-FINDINGS-QUEUE.yaml"
+      - "WEEKLY-EVOLUTION-REPORT-*.md (none exist)"
+    pe_score: 35.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-48"
+    status: RESOLVED
+    resolved_date: "2026-11-28"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-11-28"
+    resolution_reference: "memory/WEEKLY-FINDINGS-QUEUE.yaml updated — last_weekly_session set to 2026-11-28. WEEKLY-EVOLUTION-REPORT-2026-48.md created as first formal weekly report."
+
+  - finding_id: FND-20261128-002
+    category: OPTIMIZATION
+    description: "CS-PE-001 (a RATIFIED corespine) was positioned in the proposed_ratifications block of CORESPINE-REGISTRY.yaml instead of the corespines array — structurally misclassified for 4+ months."
+    affected_artifacts:
+      - "memory/CORESPINE-REGISTRY.yaml"
+      - "memory/CORESPINE-DASHBOARD.yaml"
+    pe_score: 32.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-48"
+    status: RESOLVED
+    resolved_date: "2026-11-28"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-11-28"
+    resolution_reference: "memory/CORESPINE-REGISTRY.yaml restructured — CS-PE-001 moved from proposed_ratifications to corespines array. CORESPINE-DASHBOARD.yaml proposed_constraints_pending updated. New constraint CS-CREATION-001-C5 proposed to prevent recurrence. 2026-11-28."
+
+  - finding_id: FND-20261128-003
+    category: PROPAGATION
+    description: "System A schemas (all 4) are missing wiring_state: CURRENT — the ratification record GOV-20260727-002 explicitly listed this as a downstream effect but it was never applied."
+    affected_artifacts:
+      - "decision-node-v1.1.schema.yaml"
+      - "execution-mode-v1.1.schema.yaml"
+      - "agent-definition-v1.1.schema.yaml"
+      - "intent-alignment-v1.1.schema.yaml"
+    pe_score: 28.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-48"
+    status: RESOLVED
+    resolved_date: "2026-11-28"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-11-28"
+    resolution_reference: "wiring_state: CURRENT added to all 4 System A schema files. WISDOM-012 extracted: Ratification downstream effects must complete before CURRENT is valid. 2026-11-28."
+
+  - finding_id: FND-20261128-004
+    category: STALE
+    description: "CORESPINE-DASHBOARD.yaml shows spine_constraints_count: 1 for CS-CREATION-001 but the registry now has 4 constraints (C1 active 2026-07-25, PROPOSED-1, C3 active 2026-07-26, C4 active 2026-07-26)."
+    affected_artifacts:
+      - "memory/CORESPINE-DASHBOARD.yaml"
+      - "memory/CORESPINE-REGISTRY.yaml"
+    pe_score: 26.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-48"
+    status: RESOLVED
+    resolved_date: "2026-11-28"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-11-28"
+    resolution_reference: "memory/CORESPINE-DASHBOARD.yaml — CS-CREATION-001 spine_constraints_count corrected 1→4, active_constraints corrected 1→3, proposed_constraints updated to show both PROPOSED-1 and C5. measurement_timestamp updated to 2026-11-28. 2026-11-28."
+
+  - finding_id: FND-20261128-005
+    category: STALE
+    description: "PLATFORM-ACCOUNTABILITY.yaml last_updated is 2026-07-08 — over 4 months without an update. Completion criterion #6 from PLATFORM-GOAL.md: 'PLATFORM-ACCOUNTABILITY.yaml tells the truth about where the platform stands.' Currently false."
+    affected_artifacts:
+      - "memory/PLATFORM-ACCOUNTABILITY.yaml"
+    pe_score: 25.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-48"
+    status: RESOLVED
+    resolved_date: "2026-11-28"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-11-28"
+    resolution_reference: "memory/PLATFORM-ACCOUNTABILITY.yaml — last_updated and phase updated, state_summary_as_of_2026_11_28 field added summarizing 4 months of platform evolution. 2026-11-28."
+
+  - finding_id: FND-20261128-006
+    category: WISDOM
+    description: "No WEEKLY-EVOLUTION-REPORT-*.md file exists for any week. Engine falsification test #4 fails: 'After a weekly session, WEEKLY-EVOLUTION-REPORT-[YYYY]-[WW].md exists for that week.' Has never been met."
+    affected_artifacts:
+      - "WEEKLY-EVOLUTION-REPORT-*.md (none exist)"
+    pe_score: 23.0
+    severity: MEDIUM
+    batch_assignment: "WEEK-2026-48"
+    status: RESOLVED
+    resolved_date: "2026-11-28"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-11-28"
+    resolution_reference: "WEEKLY-EVOLUTION-REPORT-2026-48.md created — first formal weekly evolution report. WISDOM-013 extracted: Execution without evidence is invisible. 2026-11-28."
+
+  - finding_id: FND-20261128-007
+    category: PROPAGATION
+    description: "dependency-graph.yaml governance_layer_status: PENDING_API_KEY since 2026-07-27. Mode B Graphify extraction (governance doc dependencies) has never run. Planned for 2026-08-01 weekly agent but that session never recorded execution."
+    affected_artifacts:
+      - "dependency-graph.yaml"
+    pe_score: 22.0
+    severity: MEDIUM
+    batch_assignment: "PENDING — Governor decision"
+    status: PENDING
+    propagation_required: false
+    propagation_verified: null
+    added_session: "2026-11-28"
+    resolution_reference: null
+    governor_brief: "Mode B Graphify requires ANTHROPIC_API_KEY in the cloud agent environment. Decision needed: (1) configure weekly agent environment with API key, or (2) accept governance layer graph as a manual-only operation. Without Mode B, propagation completeness relies on manual grepping. Recommend option 1."
+
+  - finding_id: FND-20261128-008
+    category: PATTERN
+    description: "PAT-001 through PAT-005 all have check_status: DEFINED and no active_date. ARCHIVE HEALTH = 0%. No pattern check has been activated since the archive began in July 2026."
+    affected_artifacts:
+      - "memory/PAT-001-SPEC.yaml"
+      - "memory/PAT-002-SPEC.yaml"
+      - "memory/PAT-003-SPEC.yaml"
+      - "memory/PAT-004-SPEC.yaml"
+      - "memory/PAT-005-SPEC.yaml"
+    pe_score: 20.0
+    severity: MEDIUM
+    batch_assignment: "PENDING — Governor decision"
+    status: PENDING
+    propagation_required: false
+    propagation_verified: null
+    added_session: "2026-11-28"
+    resolution_reference: null
+    governor_brief: "Activating pattern checks requires building the check scripts — Phase B work. All 5 patterns have DEFINED mechanical check specs (Output 2) but none have been built into runnable scripts. ARCHIVE HEALTH cannot exceed 0% until Phase B begins. Recommend: Governor confirms pattern activation is a Phase B priority and assigns to first Phase B sprint."
+
+## BATCH PLAN (updated 2026-11-28)
 
   WEEK-2026-31 (2026-08-01):
-    findings_resolved: [FND-20260725-002, FND-20260725-007, FND-20260725-004, FND-20260725-001]
-    findings_pending: [FND-20260725-003, FND-20260725-006, FND-20260726-001]
-    resolved_by_session_2026-07-26: 4
-    remaining_pending_count: 3
-    estimated_session_time: 20 min (3 findings remain)
+    findings_resolved: [FND-20260725-002, FND-20260725-007, FND-20260725-004, FND-20260725-001, FND-20260725-003, FND-20260725-006, FND-20260726-001]
+    resolved_by_human_sessions: 7
+    note: "Completed by human sessions July 2026 before weekly engine formally ran."
 
   WEEK-2026-32 (2026-08-08):
     findings: [FND-20260725-005]
     count: 1
-    note: "System A schema lock — Governor decision required."
+    resolved: true
+    note: "System A schema lock — resolved 2026-07-27 by Governor sign-off (GOV-20260727-002)."
 
   PHASE-B-INIT (first Phase B session):
     findings: [FND-20260726-002]
     count: 1
-    note: "Dependency graph — first deliverable of Phase B, before other build work."
+    resolved: true
+    note: "Dependency graph code layer complete. Governance layer pending Mode B (see FND-20261128-007)."
+
+  WEEK-2026-48 (2026-11-28 — FIRST FORMAL WEEKLY SESSION):
+    findings_processed: [FND-20261128-001, FND-20261128-002, FND-20261128-003, FND-20261128-004, FND-20261128-005, FND-20261128-006]
+    findings_deferred: [FND-20261128-007, FND-20261128-008]
+    resolved_count: 6
+    deferred_to_governor: 2
+    report_file: "WEEKLY-EVOLUTION-REPORT-2026-48.md"
+
+  WEEK-2026-49 (2026-12-05 — next scheduled session):
+    findings_pending: [FND-20261128-007, FND-20261128-008]
+    count: 2
+    note: "Both require Governor decision before proceeding. Governor brief included in each finding."
