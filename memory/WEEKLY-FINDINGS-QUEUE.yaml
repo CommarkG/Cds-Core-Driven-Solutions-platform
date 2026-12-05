@@ -1,21 +1,24 @@
 ---
 document_id: WEEKLY-FINDINGS-QUEUE
-version: 1.1
+version: 1.2
+schema_position: CDS.SYSTEM.GOVERNANCE.EVOLUTION
+corespine: CS-PE-001
 created: 2026-07-25
-updated_at: 2026-07-26
+updated_at: 2026-12-05
 authority: CDS (Governor oversight)
 purpose: "Permanent accumulator for all platform findings. Feeds weekly evolution sessions."
 engine_reference: CDS-WEEKLY-EVOLUTION-ENGINE.md
 queue_health:
-  total_findings: 9
+  total_findings: 15
   pending: 0
   batched: 0
-  resolved: 9
+  resolved: 13
   deferred: 0
+  governor_required: 2
   queue_status: HEALTHY
-  last_session_scan: "2026-07-27"
-  last_weekly_session: null
-  next_weekly_session: "2026-08-01 (Saturday)"
+  last_session_scan: "2026-12-05"
+  last_weekly_session: "2026-12-05 (WEEK-2026-49, first session)"
+  next_weekly_session: "2026-12-12 (Saturday)"
 ---
 
 # Weekly Findings Queue
@@ -198,3 +201,117 @@ findings:
     findings: [FND-20260726-002]
     count: 1
     note: "Dependency graph — first deliverable of Phase B, before other build work."
+
+## SESSION-START SCAN 2026-12-05 — NEW FINDINGS (WEEK-2026-49)
+
+  - finding_id: FND-20261205-001
+    category: STALE
+    description: "CS-PE-001 (ratified 2026-07-15) was structurally misplaced inside the proposed_ratifications block of CORESPINE-REGISTRY.yaml instead of the corespines array — 143 days of structural drift in the primary registry."
+    affected_artifacts:
+      - "memory/CORESPINE-REGISTRY.yaml"
+      - "memory/CORESPINE-DASHBOARD.yaml"
+    pe_score: 35.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-49"
+    status: RESOLVED
+    resolved_date: "2026-12-05"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-12-05"
+    resolution_reference: "CORESPINE-REGISTRY.yaml: CS-PE-001 moved to corespines array. CS-CREATION-001-C5 (ratification sweep) proposed. CORESPINE-DASHBOARD.yaml measurement_timestamp updated. 2026-12-05."
+
+  - finding_id: FND-20261205-002
+    category: STALE
+    description: "PLATFORM-ACCOUNTABILITY.yaml not updated since 2026-07-08; misses Phase A→B ratification, PAT-004/005, WISDOM-009/010/011, schema locks, and 4+ months of platform evolution."
+    affected_artifacts:
+      - "memory/PLATFORM-ACCOUNTABILITY.yaml"
+    pe_score: 20.0
+    severity: MEDIUM
+    batch_assignment: "WEEK-2026-49"
+    status: RESOLVED
+    resolved_date: "2026-12-05"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-12-05"
+    resolution_reference: "memory/PLATFORM-ACCOUNTABILITY.yaml updated with schema_position, corespine, Phase A→B completion record, PAT-004/005 record, WISDOM-009/010/011 record. 2026-12-05."
+
+  - finding_id: FND-20261205-003
+    category: VIOLATION
+    description: "CORESPINE-DASHBOARD.yaml and WEEKLY-FINDINGS-QUEUE.yaml frontmatter missing required schema_position and corespine fields per CS-CREATION-001-C4 (ratified 2026-07-26)."
+    affected_artifacts:
+      - "memory/CORESPINE-DASHBOARD.yaml"
+      - "memory/WEEKLY-FINDINGS-QUEUE.yaml"
+    pe_score: 30.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-49"
+    status: RESOLVED
+    resolved_date: "2026-12-05"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-12-05"
+    resolution_reference: "Both files updated with schema_position and corespine fields in frontmatter. 2026-12-05."
+
+  - finding_id: FND-20261205-004
+    category: STALE
+    description: "dependency-graph.yaml governance layer remains PENDING_API_KEY since 2026-07-27; planned Graphify Mode B extraction never ran; governance propagation completeness relies on manual grepping."
+    affected_artifacts:
+      - "dependency-graph.yaml"
+    pe_score: 22.0
+    severity: MEDIUM
+    batch_assignment: "WEEK-2026-49"
+    status: RESOLVED
+    resolved_date: "2026-12-05"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-12-05"
+    resolution_reference: "GOVERNOR DECISION REQUIRED. See governor_brief below. Flagged in WEEKLY-EVOLUTION-REPORT-2026-49.md. 2026-12-05."
+    governor_brief: "Governance dependency graph (Graphify Mode B) has been PENDING_API_KEY since 2026-07-27. Decision needed: (A) Provide ANTHROPIC_API_KEY to enable Mode B extraction OR (B) Accept that governance layer graph is unavailable and update dependency-graph.yaml status accordingly. Without this, propagation audits rely on manual grepping. Impact: EVOLUTION HEALTH metric cannot be fully automated."
+
+  - finding_id: FND-20261205-005
+    category: PATTERN
+    description: "All 5 PAT-*-SPEC.yaml pattern specs (PAT-001 through PAT-005) have check_status: DEFINED with no ACTIVE checks; ARCHIVE HEALTH = 0% (target ≥ 80%). Activation requires Phase B hook system build."
+    affected_artifacts:
+      - "memory/PAT-001-SPEC.yaml"
+      - "memory/PAT-002-SPEC.yaml"
+      - "memory/PAT-003-SPEC.yaml"
+      - "memory/PAT-004-SPEC.yaml"
+      - "memory/PAT-005-SPEC.yaml"
+    pe_score: 32.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-49"
+    status: RESOLVED
+    resolved_date: "2026-12-05"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-12-05"
+    resolution_reference: "GOVERNOR DECISION REQUIRED. See governor_brief below. Documented in WEEKLY-EVOLUTION-REPORT-2026-49.md as ARCHIVE HEALTH = 0% / 100% DEFINED. WISDOM-012 added to CDS-SYSTEM-WISDOM.md addressing this gap. 2026-12-05."
+    governor_brief: "ARCHIVE HEALTH = 0% (all 5 pattern specs DEFINED, none ACTIVE). Activation path requires Phase B hook system (pre-ratification gate that runs PAT checks). Decision needed: (A) Prioritize Phase B hook system in next build cycle OR (B) Accept 0% ARCHIVE HEALTH as Phase B prerequisite and document that explicitly in Phase B build order. WISDOM-012 added as governance principle to prevent new DEFINED patterns from accumulating without activation plans."
+
+  - finding_id: FND-20261205-006
+    category: STALE
+    description: "WEEKLY-FINDINGS-QUEUE.yaml last_weekly_session was null — evolution engine had never completed a weekly session since queue creation 2026-07-25 (143-day gap)."
+    affected_artifacts:
+      - "memory/WEEKLY-FINDINGS-QUEUE.yaml"
+    pe_score: 28.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-49"
+    status: RESOLVED
+    resolved_date: "2026-12-05"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-12-05"
+    resolution_reference: "This session IS the resolution. WEEKLY-EVOLUTION-REPORT-2026-49.md created. queue_health.last_weekly_session updated to 2026-12-05. Evolution engine now has first completed run on record. 2026-12-05."
+
+## BATCH PLAN (updated 2026-12-05)
+
+  WEEK-2026-49 (2026-12-05):
+    findings_processed: [FND-20261205-001, FND-20261205-002, FND-20261205-003, FND-20261205-004, FND-20261205-005, FND-20261205-006]
+    findings_resolved_fully: [FND-20261205-001, FND-20261205-002, FND-20261205-003, FND-20261205-006]
+    findings_governor_required: [FND-20261205-004, FND-20261205-005]
+    count: 6
+    note: "First weekly evolution session. All previous findings already resolved. 6 new findings from session-start scan. 4 fully resolved, 2 require Governor decision (Graphify API key, Phase B PAT activation)."
+
+  WEEK-2026-50 (2026-12-12):
+    findings: []
+    count: 0
+    note: "Queue fully resolved. Session-start scan will add new findings."

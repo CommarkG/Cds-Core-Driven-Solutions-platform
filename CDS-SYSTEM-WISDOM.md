@@ -252,16 +252,46 @@ must return zero.
 
 ---
 
+## WISDOM-012 — GOVERNANCE WITHOUT ACTIVATION IS DOCUMENTATION
+
+**Principle:** A pattern specification with check_status: DEFINED has the right format
+but no enforcement. DEFINED is not ACTIVE. The gap between defining a check specification
+and activating it into a running enforcement path is the gap between documentation and
+governance. Every DEFINED check must have an explicit activation plan or it accumulates
+as governance debt that the platform cannot pay without a Phase B build cycle.
+
+**The rule:** No pattern spec is considered COMPLETE unless it either has check_status: ACTIVE
+or carries an explicit activation_requires field naming the Phase B deliverable that enables
+it. A collection of DEFINED specs is an archive. A collection of ACTIVE specs is a platform.
+
+**Mechanical enforcement:**
+- ARCHIVE HEALTH metric tracks (Patterns with ACTIVE check) / (Total patterns) × 100%
+- Weekly evolution sessions report ARCHIVE HEALTH — a falling metric is a governance debt signal
+- Any PAT-*-SPEC.yaml submitted without a check_status field (ACTIVE or PENDING_PHASE_B with
+  explicit activation_requires) is blocked at pre-ratification review
+
+**Falsification test:** Scan PAT-*-SPEC.yaml files for check_status: DEFINED with no
+activation_requires or active_date. Count must be zero in a healthy platform. Non-zero count
+= ARCHIVE HEALTH below target = governance debt.
+
+**Governor note (2026-12-05 — from weekly evolution session WEEK-2026-49):**
+> "All 5 PAT specs have been DEFINED since July 2026. Five months later, none are ACTIVE.
+> DEFINED accumulation without activation is the same failure at the pattern level as
+> implementation without wiring at the artifact level."
+
+---
+
 ## WISDOM HEALTH
 
 ```
-Total wisdom principles:  11
+Total wisdom principles:  12
 Principles with mechanical enforcement (fully active):    9
-Principles with mechanical enforcement (partially active): 2
+Principles with mechanical enforcement (partially active): 3
   WISDOM-010: branch protection = Phase B (not yet built)
   WISDOM-011: deep-root protocol always-loaded; hook automation = Phase B
-Principles with falsification tests:    11 / 11
-WISDOM HEALTH: 82% active enforcement (11/11 declared, 9/11 fully active)
+  WISDOM-012: ARCHIVE HEALTH metric active; PAT activation gate = Phase B
+Principles with falsification tests:    12 / 12
+WISDOM HEALTH: 75% active enforcement (12/12 declared, 9/12 fully active)
 ```
 
 ---
@@ -282,3 +312,5 @@ Rate limit: maximum 2 new wisdom principles per session (prevents inflation).
 
 ---
 Version 1.0 — 9 principles — ratified 2026-07-25 | Governor: Yariv Fink
+Version 1.1 — 11 principles (WISDOM-010, 011 added 2026-07-25/27) | Governor: Yariv Fink
+Version 1.2 — 12 principles (WISDOM-012 proposed 2026-12-05 — pending Governor ratification) | Weekly evolution session WEEK-2026-49

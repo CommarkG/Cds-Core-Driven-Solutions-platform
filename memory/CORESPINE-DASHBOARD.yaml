@@ -1,8 +1,10 @@
 ---
 document_id: CORESPINE-DASHBOARD
-version: 1.0
+version: 1.1
+schema_position: CDS.SYSTEM.GOVERNANCE.CORESPINE_DASHBOARD
+corespine: CS-PE-001
 created: 2026-07-08T19:35:00Z
-last_updated: 2026-07-08T19:35:00Z
+last_updated: 2026-12-05
 authority: CDS Platform (data view from CORESPINE-REGISTRY.yaml)
 purpose: "Real-time visibility into corespine governance state: ratification status, enforcement coverage, proposed constraints, blocking items"
 data_source: "memory/CORESPINE-REGISTRY.yaml (single source of truth)"
@@ -12,8 +14,9 @@ corespine_inventory_summary:
   ratified: 3
   partially_ratified: 1
   pending_ratification: 1
-  proposed_constraints_pending: 3
-  measurement_timestamp: 2026-07-26T00:00:00Z
+  proposed_constraints_pending: 4
+  measurement_timestamp: 2026-12-05T00:00:00Z
+  note: "CS-PE-001 structural position corrected (was in proposed_ratifications, now in corespines array). CS-CREATION-001-C5 proposed constraint added."
 
 corespine_status_breakdown:
 

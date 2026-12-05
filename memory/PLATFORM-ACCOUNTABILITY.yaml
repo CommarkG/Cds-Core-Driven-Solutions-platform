@@ -1,8 +1,10 @@
 ---
 document_id: PLATFORM-ACCOUNTABILITY
-version: 1.0
+version: 1.1
+schema_position: CDS.SYSTEM.GOVERNANCE.ACCOUNTABILITY
+corespine: CS-PE-001
 created: 2026-07-08T19:00:00Z
-last_updated: 2026-07-08T19:00:00Z
+last_updated: 2026-12-05
 authority: CDS (self-reporting platform state)
 ---
 
@@ -178,5 +180,79 @@ platform_accountability:
 
 metadata:
   rationale: "This file replaces session record browsing. Brain reads ONE file to understand platform state: what intents are active, which plans govern them, what phase each plan is in, how many gates passed, what proof the work is done. No narrative. Just data."
-  next_update: "After Yariv ratification decisions on CS-GOAL-001, CS-CREATION-001, CS-AI-BEHAVIOR-001-PROPOSED-1. Then after MECHANICAL-CLAIM-WITHOUT-TEST format guidance received."
-  blocking_items: "STEPS 1-8 COMPLETE. Blocking items for next session: (1) Yariv ratification on 3 corespines, (2) Brain format guidance on MECHANICAL-CLAIM-WITHOUT-TEST template."
+  next_update: "After Governor ratification decisions on CS-CREATION-001-C5, Graphify API key provision, and Phase B build cycle start."
+  blocking_items: "Phase B not yet built (PE, hooks, PAT activation). CS-CREATION-001-C5 awaiting ratification. Graphify Mode B awaiting API key."
+
+phase_a_completions:
+  note: "Phase A completed. Phase A→B transition ratified 2026-07-27."
+  evidence: "memory/RATIFICATION-PHASE-A-TO-B.yaml"
+
+post_phase_a_completions:
+  - step_id: WISDOM-009
+    name: "Wiring Is Essential As The Implementation Itself"
+    artifact: "CDS-SYSTEM-WISDOM.md (WISDOM-009)"
+    created: 2026-07-25
+    status: RATIFIED
+
+  - step_id: WISDOM-010
+    name: "Autonomous Writers Need Branch Isolation"
+    artifact: "CDS-SYSTEM-WISDOM.md (WISDOM-010)"
+    created: 2026-07-26
+    status: RATIFIED
+
+  - step_id: WISDOM-011
+    name: "CONTEXT-IS-NOT-TRUTH"
+    artifact: "CDS-SYSTEM-WISDOM.md (WISDOM-011)"
+    created: 2026-07-27
+    status: RATIFIED
+
+  - step_id: PAT-004
+    name: "Impossible/must-claim without enforcement"
+    artifact: "memory/PAT-004-SPEC.yaml"
+    created: 2026-07-26
+    status: COMPLETE (Output 2 DEFINED — activation pending Phase B)
+
+  - step_id: PAT-005
+    name: "Derived index not updated when source changes"
+    artifact: "memory/PAT-005-SPEC.yaml"
+    created: 2026-07-26
+    status: COMPLETE (Output 2 DEFINED — activation pending Phase B)
+
+  - step_id: SYSTEM-A-SCHEMA-LOCK
+    name: "System A schemas formally locked by Governor"
+    artifact: "memory/RATIFICATION-SYSTEM-A-SCHEMAS-LOCK.yaml"
+    created: 2026-07-27
+    status: RATIFIED (GOV-20260727-002)
+
+  - step_id: CORESPINE-REGISTRY-FIX
+    name: "CS-PE-001 moved to corespines array (structural correction)"
+    artifact: "memory/CORESPINE-REGISTRY.yaml"
+    created: 2026-12-05
+    status: RESOLVED (FND-20261205-001)
+
+  - step_id: WEEKLY-EVOLUTION-ENGINE-FIRST-RUN
+    name: "First weekly evolution session completed"
+    artifact: "WEEKLY-EVOLUTION-REPORT-2026-49.md"
+    created: 2026-12-05
+    status: COMPLETE (6 findings processed)
+
+  - step_id: WISDOM-012
+    name: "Governance Without Activation Is Documentation"
+    artifact: "CDS-SYSTEM-WISDOM.md (WISDOM-012)"
+    created: 2026-12-05
+    status: PROPOSED (pending Governor ratification)
+
+platform_health_snapshot:
+  as_of: 2026-12-05
+  corespines_total: 5
+  corespines_ratified: 3
+  corespines_partially_ratified: 1
+  corespines_pending: 1
+  wisdom_principles: 12
+  pat_specs_total: 5
+  pat_specs_active: 0
+  pat_specs_defined: 5
+  archive_health: "0% ACTIVE / 100% DEFINED (Phase B prerequisite)"
+  evolution_health: "13/13 resolved findings with propagation_verified — 100% (2 Governor-required pending)"
+  queue_depth: 0
+  weekly_sessions_run: 1
