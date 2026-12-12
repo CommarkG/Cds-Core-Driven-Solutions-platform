@@ -2,14 +2,14 @@
 document_id: PLATFORM-ACCOUNTABILITY
 version: 1.0
 created: 2026-07-08T19:00:00Z
-last_updated: 2026-07-08T19:00:00Z
+last_updated: 2026-12-12T07:00:00Z
 authority: CDS (self-reporting platform state)
 ---
 
 platform_accountability:
-  last_updated: 2026-07-08T19:00:00Z
-  session: 2026-07-08
-  phase: Phase D — Build Order (STEPS 1-5)
+  last_updated: 2026-12-12T07:00:00Z
+  session: 2026-12-12
+  phase: Phase B (ratified 2026-07-27 — GOV-20260727-001)
 
   intents:
     - id: INTENT-LOOP-CLOSURE
@@ -179,4 +179,5 @@ platform_accountability:
 metadata:
   rationale: "This file replaces session record browsing. Brain reads ONE file to understand platform state: what intents are active, which plans govern them, what phase each plan is in, how many gates passed, what proof the work is done. No narrative. Just data."
   next_update: "After Yariv ratification decisions on CS-GOAL-001, CS-CREATION-001, CS-AI-BEHAVIOR-001-PROPOSED-1. Then after MECHANICAL-CLAIM-WITHOUT-TEST format guidance received."
-  blocking_items: "STEPS 1-8 COMPLETE. Blocking items for next session: (1) Yariv ratification on 3 corespines, (2) Brain format guidance on MECHANICAL-CLAIM-WITHOUT-TEST template."
+  blocking_items: "Phase B active. Weekly evolution engine operational (first run 2026-12-12). Blocking items for Phase B: (1) CS-CREATION-001 ratification, (2) CS-AI-BEHAVIOR-001-PROPOSED-1 ratification, (3) PE implementation (scoring-engine.ts, queue-manager.ts)."
+  phase_transition_note: "Phase A CLOSED 2026-07-27 (GOV-20260727-001). Phase B BEGINS. Weekly evolution engine auto-trigger configured."

@@ -2,20 +2,20 @@
 document_id: WEEKLY-FINDINGS-QUEUE
 version: 1.1
 created: 2026-07-25
-updated_at: 2026-07-26
+updated_at: 2026-12-12
 authority: CDS (Governor oversight)
 purpose: "Permanent accumulator for all platform findings. Feeds weekly evolution sessions."
 engine_reference: CDS-WEEKLY-EVOLUTION-ENGINE.md
 queue_health:
-  total_findings: 9
+  total_findings: 14
   pending: 0
   batched: 0
-  resolved: 9
+  resolved: 14
   deferred: 0
   queue_status: HEALTHY
-  last_session_scan: "2026-07-27"
-  last_weekly_session: null
-  next_weekly_session: "2026-08-01 (Saturday)"
+  last_session_scan: "2026-12-12"
+  last_weekly_session: "2026-12-12"
+  next_weekly_session: "2026-12-19 (Saturday)"
 ---
 
 # Weekly Findings Queue
@@ -180,7 +180,91 @@ findings:
       Graphify Mode B added to CDS-GRAPHIFY-MANDATORY-PROTOCOL.md (GOV authorization 2026-07-27).
     note: "CISEM improvement item 3. Code layer complete. Governance layer auto-runs 2026-08-01 (weekly agent)."
 
-## BATCH PLAN (updated 2026-07-26)
+## SESSION 2026-12-12 FINDINGS (weekly evolution engine — first run, WEEK-2026-50)
+
+  - finding_id: FND-20261212-001
+    category: STALE
+    description: "Weekly evolution engine has never run. last_weekly_session: null, no WEEKLY-EVOLUTION-REPORT-*.md files, updated_at was 20 weeks stale. Engine falsification tests 2, 3, and 4 all failed before this session."
+    affected_artifacts:
+      - "memory/WEEKLY-FINDINGS-QUEUE.yaml"
+    pe_score: 45.0
+    severity: CRITICAL
+    batch_assignment: "WEEK-2026-50"
+    status: RESOLVED
+    resolved_date: "2026-12-12"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-12-12"
+    resolution_reference: "WEEKLY-EVOLUTION-REPORT-2026-50.md — first weekly session executed. queue updated_at, last_weekly_session, queue_health all updated. Engine now operational."
+
+  - finding_id: FND-20261212-002
+    category: VIOLATION
+    description: "CS-PE-001 is a RATIFIED corespine but placed under proposed_ratifications: section in CORESPINE-REGISTRY.yaml instead of the corespines: array. Structural scan of corespines array would miss CS-PE-001 entirely."
+    affected_artifacts:
+      - "memory/CORESPINE-REGISTRY.yaml"
+    pe_score: 32.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-50"
+    status: RESOLVED
+    resolved_date: "2026-12-12"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-12-12"
+    resolution_reference: "memory/CORESPINE-REGISTRY.yaml — CS-PE-001 moved from proposed_ratifications: to corespines: array. metadata section updated with correct counts and move note. last_updated refreshed to 2026-12-12. PAT-005 already documented this instance (recurrence_count: 7)."
+
+  - finding_id: FND-20261212-003
+    category: STALE
+    description: "PLATFORM-ACCOUNTABILITY.yaml shows last_updated: 2026-07-08 and phase: Phase D — Build Order. Phase A→B transition was ratified 2026-07-27 (GOV-20260727-001). Phase state was 20 weeks out of date."
+    affected_artifacts:
+      - "memory/PLATFORM-ACCOUNTABILITY.yaml"
+    pe_score: 28.0
+    severity: HIGH
+    batch_assignment: "WEEK-2026-50"
+    status: RESOLVED
+    resolved_date: "2026-12-12"
+    propagation_required: true
+    propagation_verified: true
+    added_session: "2026-12-12"
+    resolution_reference: "memory/PLATFORM-ACCOUNTABILITY.yaml — phase updated to Phase B, last_updated refreshed to 2026-12-12, phase_transition_note added referencing GOV-20260727-001, blocking_items updated to reflect current Phase B state."
+
+  - finding_id: FND-20261212-004
+    category: VIOLATION
+    description: "CDS-WEEKLY-EVOLUTION-ENGINE.md and WISDOM-004 specify scanning for recurrence_count >= 3 in RESOLUTION-LIBRARY.yaml, but the file uses sessions_confirmed field instead. Mechanical scan for recurrence_count always returns zero, making WISDOM-004 enforcement silently inactive."
+    affected_artifacts:
+      - "memory/RESOLUTION-LIBRARY.yaml"
+    pe_score: 22.0
+    severity: MEDIUM
+    batch_assignment: "WEEK-2026-50"
+    status: RESOLVED
+    resolved_date: "2026-12-12"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-12-12"
+    resolution_reference: "memory/RESOLUTION-LIBRARY.yaml — recurrence_count field added to all 4 entries, mirroring sessions_confirmed values (all currently 2). Both fields now present for compatibility. Mechanical scan for recurrence_count >= 3 now works correctly."
+
+  - finding_id: FND-20261212-005
+    category: STALE
+    description: "CORESPINE-DASHBOARD.yaml shows last_updated: 2026-07-08T19:35:00Z but content was updated 2026-07-26 (counts corrected per FND-20260725-002). The last_updated metadata field was not refreshed when content changed."
+    affected_artifacts:
+      - "memory/CORESPINE-DASHBOARD.yaml"
+    pe_score: 12.0
+    severity: LOW
+    batch_assignment: "WEEK-2026-50"
+    status: RESOLVED
+    resolved_date: "2026-12-12"
+    propagation_required: false
+    propagation_verified: true
+    added_session: "2026-12-12"
+    resolution_reference: "memory/CORESPINE-DASHBOARD.yaml — last_updated refreshed to 2026-12-12T07:00:00Z. measurement_timestamp updated to match. PAT-005 covers this recurrence (derived index metadata staleness)."
+
+## BATCH PLAN (updated 2026-12-12)
+
+  WEEK-2026-50 (2026-12-12):
+    findings: [FND-20261212-001, FND-20261212-002, FND-20261212-003, FND-20261212-004, FND-20261212-005]
+    count: 5
+    all_resolved: true
+    report: "WEEKLY-EVOLUTION-REPORT-2026-50.md"
+    notes: "First weekly session. 5 session-start scan findings processed and resolved. No new PAT specs (PAT-005 covers patterns found). No new wisdom (existing principles cover all findings)."
 
   WEEK-2026-31 (2026-08-01):
     findings_resolved: [FND-20260725-002, FND-20260725-007, FND-20260725-004, FND-20260725-001]
